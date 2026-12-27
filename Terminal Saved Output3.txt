@@ -1,0 +1,42 @@
+Last login: Sun Dec 27 17:06:44 on ttys003
+/Users/achyutpanchal/.zprofile:6: no such file or directory: /opt/homebrew/bin/brew
+achyutpanchal@Achyuts-MacBook-Pro ~ % git remote -v
+
+fatal: not a git repository (or any of the parent directories): .git
+achyutpanchal@Achyuts-MacBook-Pro ~ % cd
+achyutpanchal@Achyuts-MacBook-Pro ~ % cd /Users/achyutpanchal/Git_Project/netsupport-rat-traffic-analysis
+achyutpanchal@Achyuts-MacBook-Pro netsupport-rat-traffic-analysis % git log --oneline
+8e628a2 (HEAD -> main) Add project files
+58c65b6 Initial commit
+achyutpanchal@Achyuts-MacBook-Pro netsupport-rat-traffic-analysis % git remote -v
+origin	https://github.com/Dev-Modes/netsupport-rat-traffic-analysis.git (fetch)
+origin	https://github.com/Dev-Modes/netsupport-rat-traffic-analysis.git (push)
+achyutpanchal@Achyuts-MacBook-Pro netsupport-rat-traffic-analysis % git push -u origin main
+Username for 'https://github.com': Dev-Modes
+Password for 'https://Dev-Modes@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/Dev-Modes/netsupport-rat-traffic-analysis.git/'
+achyutpanchal@Achyuts-MacBook-Pro netsupport-rat-traffic-analysis % git push -u origin main
+Username for 'https://github.com': Dev-Modes
+Password for 'https://Dev-Modes@github.com': 
+remote: Permission to Dev-Modes/netsupport-rat-traffic-analysis.git denied to Dev-Modes.
+fatal: unable to access 'https://github.com/Dev-Modes/netsupport-rat-traffic-analysis.git/': The requested URL returned error: 403
+achyutpanchal@Achyuts-MacBook-Pro netsupport-rat-traffic-analysis % curl -u Dev-Modes https://api.github.com/user
+Enter host password for user 'Dev-Modes':
+{
+  "message": "Requires authentication",
+  "documentation_url": "https://docs.github.com/rest/users/users#get-the-authenticated-user",
+  "status": "401"
+}
+achyutpanchal@Achyuts-MacBook-Pro netsupport-rat-traffic-analysis % printf "protocol=https\nhost=github.com\n\n" | git credential-osxkeychain erase
+git push -u origin main
+Username for 'https://github.com': Dev-Modes
+Password for 'https://Dev-Modes@github.com': 
+To https://github.com/Dev-Modes/netsupport-rat-traffic-analysis.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/Dev-Modes/netsupport-rat-traffic-analysis.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+achyutpanchal@Achyuts-MacBook-Pro netsupport-rat-traffic-analysis % 
